@@ -457,4 +457,7 @@ Run `python -m app.workers.run` alongside the API and the organization worker. C
 
 Configure `SARVAM_EVALUATION_MAX_OUTPUT_TOKENS` within your Token Factory limits. The default is 4096 tokens. Background evaluation makes one model call per attempt. Transient provider errors use bounded retries. Truncation and deterministic credential or quota errors end the job. The report worker synthesizes findings directly from the verified rubric evidence.
 
-**Author** V Muhammed Saad Sabeel
+## Authors
+
+- [V Muhammed Saad Sabeel](https://github.com/Saad-V) — original author
+- [Vivek](https://github.com/its-nott-me) — author of this fork

@@ -196,6 +196,7 @@ def test_rotate_refresh_token_replaces_old_token(monkeypatch):
 
 
 def test_reusing_revoked_refresh_token_revokes_its_family(monkeypatch):
+    monkeypatch.setattr(security.settings, "jwt_secret_key", "s" * 32)
     old_secret = "replayed-refresh-token"
     family_id = uuid.uuid4()
     record = SimpleNamespace(
@@ -221,6 +222,7 @@ def test_reusing_revoked_refresh_token_revokes_its_family(monkeypatch):
 
 
 def test_expired_refresh_token_is_rejected_and_family_revoked(monkeypatch):
+    monkeypatch.setattr(security.settings, "jwt_secret_key", "s" * 32)
     old_secret = "expired-refresh-token"
     family_id = uuid.uuid4()
     record = SimpleNamespace(
@@ -247,6 +249,7 @@ def test_expired_refresh_token_is_rejected_and_family_revoked(monkeypatch):
 
 
 def test_unknown_refresh_token_is_rejected_without_database_write(monkeypatch):
+    monkeypatch.setattr(security.settings, "jwt_secret_key", "s" * 32)
     monkeypatch.setattr(
         auth_service.refresh_token_repository,
         "get_by_hash_for_update",
